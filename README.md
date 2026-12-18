@@ -1,8 +1,25 @@
-![Opsi import screen](screenshot.png)
-
 # Opsididitaain · Opsi
 
 Opsi makes an offline handoff from Claude to any assistant that accepts pasted text or Markdown. It works with files you already have. It cannot recover a locked account, restore a provider's native sidebar, or transfer server-side memory automatically.
+
+## Terminal quick start
+
+Run `opsi` for help. These commands work without a display.
+
+```sh
+opsi inspect export.zip
+opsi export export.zip
+opsi export export.zip memories.md ./skills -o backup.zip --only chats,memories,skills,projects
+opsi inspect export.zip --json
+```
+
+Inspect counts available data without saving anything. Export writes Opsi.zip in your current directory unless you supply `-o`. It refuses to replace an existing file. Omit `--only` to include every category, including account details and other files. Use `--json` for scripts. Unzip locally and read START.md.
+
+## Desktop workflow
+
+Run `opsi open` or use the launcher.
+
+![Opsi import screen](screenshot.png)
 
 1. While signed in, [request your export](https://support.claude.com/en/articles/9450526-export-your-claude-data) under Settings → Privacy. Keep the downloaded ZIP somewhere private. Repeat regularly so you have a recent copy.
 2. Drop the ZIP onto Opsi. Add separate memories as memories.md, memory.txt or memories.json. Add project records as projects.json and skills as folders containing SKILL.md or as ZIP or .skill archives. Include supporting files yourself if the export omits them.

@@ -14,26 +14,17 @@
 #include "theme.h"
 #include "translator.h"
 
+int runCli(QCoreApplication &app);
+
 int main(int argc, char *argv[]) {
-    if (argc > 1 && QByteArray(argv[1]) == "pack") {
-        QCoreApplication cli(argc,argv);
-        Backend worker;
-        auto args = cli.arguments().mid(2);
-        args.removeAll("--json");
-        if (args.size() < 2) { qCritical("opsi pack OUTPUT.zip INPUT... [--json]"); return 1; }
-        auto out = args.takeFirst();
-        QObject::connect(&worker,&Backend::changed,&cli,[&]{
-            if (worker.busy) return;
-            if (!worker.status.isEmpty()) { qCritical().noquote() << worker.status; cli.exit(1); }
-            else if (worker.saved.isEmpty()) worker.run(worker.paths,out,{true,true,true,true,true});
-            else { puts("{\"success\":true}"); cli.exit(0); }
-        });
-        worker.add(args);
-        return cli.exec();
+    QCoreApplication::setApplicationName("opsi");
+    QCoreApplication::setApplicationVersion("0.2.0");
+    if (argc < 2 || QByteArray(argv[1]) != "open" ||
+        (argc > 2 && (QByteArray(argv[2]) == "--help" || QByteArray(argv[2]) == "-h"))) {
+        QCoreApplication cli(argc, argv);
+        return runCli(cli);
     }
     QGuiApplication app(argc, argv);
-    app.setApplicationName("opsi");
-    app.setApplicationVersion("0.1.0");
 
     // Matches the window to opsi.desktop, so the compositor (Wayland app_id)
     // and the launcher pick up the installed icon. The compiled-in copy covers
@@ -50,7 +41,7 @@ int main(int argc, char *argv[]) {
 
     Theme theme;
     Backend backend;
-    if (argc > 1) backend.add(app.arguments().mid(1));
+    if (argc > 2) backend.add(app.arguments().mid(2));
 
     QQmlApplicationEngine engine;
     QObject::connect(&translator, &Translator::changed, &engine, &QQmlEngine::retranslate);
