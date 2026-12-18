@@ -1,1 +1,23 @@
 /build/
+
+# Local credentials and private migration inputs or outputs
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+*.skill
+/conversations.json
+/users.json
+/projects.json
+/memories.json
+/memories.md
+/Originals/
+/Chats/
+/Memories/
+/Projects/
+/index.json
+/START.md
