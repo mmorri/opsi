@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Opsi
+Comment=Opsididitaain — migrate Claude data offline
+Exec=opsi %f
+Icon=opsi
+Terminal=false
+Categories=Utility;
+StartupWMClass=opsi
