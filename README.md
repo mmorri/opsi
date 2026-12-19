@@ -53,3 +53,8 @@ opsi pack backup.zip export.zip memories.md ./skills --json
 ```
 
 The CLI prints a success object to stdout and reports errors on stderr with exit code 1. Tests use synthetic data and an offscreen Qt window.
+
+## License
+
+Original Opsi work is covered by the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
+The Omarchy starter files retain their MIT license, reproduced in [LICENSE](LICENSE).
